@@ -21,23 +21,26 @@ public class UniversityStudent extends Student {
     /**
      * Creates a UniversityStudent from raw attributes.
      *
-     * @param id unique id for the student
      * @param name student's full name
      * @param age student's age
      * @param gender student's gender
+     * @param year student's age
      * @param major student's major
      * @param gpa student's GPA
      * @param roommatePreferences ordered list of roommate ids the student prefers (may be empty)
      * @param previousInternships list of company names the student has interned at (may be empty)
      */
-    public UniversityStudent(String id, String name, int age, String gender,
-                             String major, double gpa,
-                             List<String> roommatePreferences,
-                             List<String> previousInternships) { 
+    public UniversityStudent(String name, int age, String gender, int year, String major, double gpa, List<String> roommatePreferences, List<String> previousInternships) { 
       
      //implement consturctor logic to initialize all inherited and new fields                           
 
 }
+
+
+
+
+
+
 
     /**
      * Calculates connection strength using the provided rubric:
@@ -82,14 +85,18 @@ public class UniversityStudent extends Student {
      * Adds friend id to this student's friend set in a thread-safe manner.
      * @param friendId id of friend to add
      */
-    public synchronized void addFriend(String friendId) { ... }
+    public synchronized void addFriend(String friendId) {
+
+    }
 
     /**
      * Appends a message exchanged with a peer to the chat history in a thread-safe manner.
      * @param peerId id of the peer
      * @param message text message to add
      */
-    public synchronized void addMessage(String peerId, String message) { ... }
+    public synchronized void addMessage(String peerId, String message) {
+
+    }
 
     // getters/setters omitted for brevity
 

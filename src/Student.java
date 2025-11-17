@@ -16,7 +16,27 @@ public abstract class Student {
     protected List<String> previousInternships;
 
 
+    Student(UniversityStudent univStudent){
+        name = univStudent.name;
+        //continue more
+    }
 
+        /**
+     * Creates a Student from raw attributes.
+     *
+     * @param name student's full name
+     * @param age student's age
+     * @param gender student's gender
+     * @param year student's age
+     * @param major student's major
+     * @param gpa student's GPA
+     * @param roommatePreferences ordered list of roommate ids the student prefers (may be empty)
+     * @param previousInternships list of company names the student has interned at (may be empty)
+     */
+    Student(String name, int age, String gender, int year, String major, double gpa, List<String> roommatePreferences, List<String> previousInternships){
+        this.name = name;
+        //continue more
+    }
 
     //not required but added
 /**
