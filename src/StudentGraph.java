@@ -6,7 +6,7 @@ import java.util.*;
  * This graph is used for both Pod Formation (Prim's) and Referral Path Finding (Dijkstra's).
  */
 public class StudentGraph {
-    //private field: Map<UniversityStudent, List<Edge>> adjacencyList;
+    private Map<UniversityStudent, List<Edge>> adjacencyList; //main data structure ! 
 
     /**
      * Initializes the StudentGraph by creating nodes for all students and
@@ -17,6 +17,15 @@ public class StudentGraph {
      */
     public StudentGraph(List<UniversityStudent> students) {
         //Initialize graph structure and build edges.
+        for(int i =0; i< students.size(); i++ ){
+            for(int j = 0; j < students.size(); j++){//doesnt have the ability to skip duplicates
+                int weight = students.get(i).calculateConnectionStrength(students.get(j));
+                if(weight > 0){
+                    //add edge. idk how to do this....
+                    addEdge(students.get(i), students.get(j), weight); 
+                }
+            }
+        }
     }
 
     /**
@@ -29,7 +38,9 @@ public class StudentGraph {
      * @param weight The connection strength between u and v.
      */
     public void addEdge(UniversityStudent u, UniversityStudent v, int weight) {
-        // TODO: Implement logic to add the edge to the adjacency list.
+        //adds edges to both sides! 
+        adjacencyList.computeIfAbsent(u, k -> new ArrayList<>()).add(new Edge(v, weight));
+        adjacencyList.computeIfAbsent(v, k -> new ArrayList<>()).add(new Edge(u, weight));
     }
 
     /**
@@ -40,7 +51,12 @@ public class StudentGraph {
      */
     public List<Edge> getNeighbors(UniversityStudent s) {
         // TODO: Return the list of edges from the adjacency structure.
-        return new ArrayList<>();
+        //adjacencyList.get(s); does this return the list of edges??
+        List<Edge> neighbors = adjacencyList.get(s);
+        if(neighbors == null){
+            //this means that student is not on the graph! 
+        }
+        return neighbors;
     }
 
     /**
@@ -50,6 +66,10 @@ public class StudentGraph {
      */
     public Collection<UniversityStudent> getAllNodes() {
         // TODO: Return all keys (students) from the adjacency structure.
+        Collection<UniversityStudent> list = new ArrayList<>(); 
+        for(int i = 0; i< adjacencyList.size(); i++){
+            //list.add()keys
+        }
         return Collections.emptyList();
     }
 

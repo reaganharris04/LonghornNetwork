@@ -39,11 +39,6 @@ public abstract class Student {
     }
 
     //not required but added
-/**
-     * Returns the unique identifier for this student.
-     * @return the student id as a String
-     */
-    public abstract String getId();
 
     /**
      * Returns the student's display name.

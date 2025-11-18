@@ -17,6 +17,7 @@ public class UniversityStudent extends Student {
     private UniversityStudent roommate;
     private List<UniversityStudent> friends;
     private List<String> chatHistory;
+    //do i need to add a lock?? for adding friends and such
 
     /**
      * Creates a UniversityStudent from raw attributes.
@@ -31,8 +32,12 @@ public class UniversityStudent extends Student {
      * @param previousInternships list of company names the student has interned at (may be empty)
      */
     public UniversityStudent(String name, int age, String gender, int year, String major, double gpa, List<String> roommatePreferences, List<String> previousInternships) { 
-      
-     //implement consturctor logic to initialize all inherited and new fields                           
+      super(name, age, gender, year, major, gpa, roommatePreferences, previousInternships);
+
+      //university specific additions :)
+      this.roommate = null;
+        this.friends = Collections.synchronizedList(new ArrayList<>()); // Thread-safe list
+        this.chatHistory = Collections.synchronizedList(new ArrayList<>()); // Thread-safe list
 
 }
 
@@ -57,7 +62,23 @@ public class UniversityStudent extends Student {
     @Override
     public int calculateConnectionStrength(Student other) { 
         // TODO: Implement the connection strength calculation logic.
-        return 0; // Placeholder
+        int weight = 0;
+        if(this.roommate.equals(other)){
+            weight += 4; 
+        }
+        boolean oldintern = false; 
+        //itterate through the interhships to see if they are the same. 
+        if(oldintern){
+            weight += 3; 
+        }
+        if(this.major.equals(other.major)){
+            weight += 2; 
+        }
+        if(this.age == other.age){
+            weight += 1; 
+        }
+
+        return weight; 
 
 
     }
@@ -98,7 +119,16 @@ public class UniversityStudent extends Student {
 
     }
 
-    // getters/setters omitted for brevity
+
+    /**
+     * Returns the student's display name.
+     * @return student's name
+     */
+    @Override
+    public String getName(){
+        return name; 
+    }
+
 
 
 }
