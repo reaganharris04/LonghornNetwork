@@ -35,7 +35,7 @@ public class DataParser {
             String line; 
             Map<String, String> currentStudentData = new HashMap<>();
 
-            while((line = reader.readLine()) != null){ //goes through until the end of the file
+        while((line = reader.readLine()) != null){ //goes through until the end of the file
         if(line.startsWith("Student:")){
                     // 2. CRITICAL BUG FIX: If we find a new student record...
                     if (!currentStudentData.isEmpty()) {
@@ -62,33 +62,92 @@ public class DataParser {
                 //store each piece of student data in a hashmap to keep it organized
                 currentStudentData.put(key, value);
             }
+            if (!currentStudentData.isEmpty()) {
+                        // ...process the *previous* student before starting the new one.
+                 try {
+                    list.add(createStudent(currentStudentData));
+                    } catch (Exception e) {
+                        //this means there is an error creating the final student! 
+                }
+            }
             return list; 
         }
     }
 
     public static UniversityStudent createStudent(Map<String, String> currentStudentData){
-            String name = currentStudentData.get("Name");
-            int age = Integer.parseInt(currentStudentData.get("Age"));
-            String gender = currentStudentData.get("Gender"); 
-            int year = Integer.parseInt(currentStudentData.get("Year"));
-            String major = currentStudentData.get("Major"); 
-            double gpa = Double.parseDouble(currentStudentData.get("GPA"));
-            List<String> roommatePreferences = new ArrayList<>(); 
+        List<String> roommatePreferences = new ArrayList<>();
+        List<String> previousInternships = new ArrayList<>();
 
-            String[] roomates = currentStudentData.get("RoomatePreferences").split(","); //doesnt have the ability to go through this with just one roomate or NONE!!
-            for(int i = 0; i < roomates.length; i++){
-                roommatePreferences.add(roomates[i]); 
-            }
-            List<String> previousInternships = new ArrayList<>(); 
-            String[] internships = currentStudentData.get("PreviousInternships").split(",");
-            for(int i = 0; i < roomates.length; i++){
-                previousInternships.add(internships[i]); 
-            }
+        // 1. Declare all variables to hold parsed student data
+        String name = getStringField(currentStudentData, "Name"); 
+        String gender = getStringField(currentStudentData, "Gender"); 
+        String major = getStringField(currentStudentData, "Major"); 
 
-             return new UniversityStudent(name, age, gender, year, major, gpa, roommatePreferences, previousInternships); 
+        int age = getIntField(currentStudentData, "Age");
+        int year = getIntField(currentStudentData, "Year");
+        double gpa = getDoubleField(currentStudentData, "GPA");
+
+        //now check the lists! 
+        String roommateValue = currentStudentData.get("RoommatePreferences"); 
+        if(roommateValue != null && !roommateValue.trim().isEmpty()){
+            //this means that there are multiple!!!
+            String[] roommates = roommateValue.split(","); //doesnt have the ability to go through this with just one roomate or NONE!!
+            for(String roommate : roommates){
+                String trimmedRoommate = roommate.trim(); 
+                if(!trimmedRoommate.isEmpty()){
+                    roommatePreferences.add(roommate); 
+                }
+            }
+        }
+
+        String internshipValue = currentStudentData.get("PreviousInternships"); 
+        if(internshipValue != null && !internshipValue.trim().isEmpty()){
+            //this means that there are multiple!!!
+            String[] internships = internshipValue.split(","); //doesnt have the ability to go through this with just one roomate or NONE!!
+            for(String internship : internships){
+                String trimmedInternship = internship.trim(); 
+                if(!trimmedInternship.isEmpty()){
+                    previousInternships.add(trimmedInternship); 
+                }
+            }
+        }
+
+
+        return new UniversityStudent(name, age, gender, year, major, gpa, roommatePreferences, previousInternships); 
 
     }
 
+    //help function to make sure that we have been given the field..
+    private static String getStringField(Map<String, String> data, String key){
+        String value = data.get(key); 
+        //exception for missing/whitespace
+        if (value==null || value.trim().isEmpty()){
+            throw new IllegalArgumentException("Missing required student field or empty value: " + key);
+        }
+        return value.trim(); 
+    }
+
+        //help function to make sure that we have been given the field..
+    private static int getIntField(Map<String, String> data, String key){
+        String value = getStringField(data, key); 
+        //exception for missing/whitespace
+        try {
+            return Integer.parseInt(value); 
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid format for field '" + key + "': Expected integer but got '" + value + "'");
+        }
+    }
+
+            //help function to make sure that we have been given the field..
+    private static double getDoubleField(Map<String, String> data, String key){
+        String value = getStringField(data, key); 
+        //exception for missing/whitespace
+        try {
+            return Double.parseDouble(value); 
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid format for field '" + key + "': Expected integer but got '" + value + "'");
+        }
+    }
 
 
 }

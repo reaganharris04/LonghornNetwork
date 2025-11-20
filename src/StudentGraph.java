@@ -16,9 +16,15 @@ public class StudentGraph {
      * @param students The list of all UniversityStudent objects to be included in the graph.
      */
     public StudentGraph(List<UniversityStudent> students) {
+        this.adjacencyList = new HashMap<>();
+
+        //add all students to the empty map! 
+        for (UniversityStudent student : students){
+            adjacencyList.put(student, new ArrayList<>()); //makes a list for each student! 
+        }
         //Initialize graph structure and build edges.
         for(int i =0; i< students.size(); i++ ){
-            for(int j = 0; j < students.size(); j++){//doesnt have the ability to skip duplicates
+            for(int j = i+1; j < students.size(); j++){//skip duplicates
                 int weight = students.get(i).calculateConnectionStrength(students.get(j));
                 if(weight > 0){
                     //add edge. idk how to do this....
@@ -55,6 +61,7 @@ public class StudentGraph {
         List<Edge> neighbors = adjacencyList.get(s);
         if(neighbors == null){
             //this means that student is not on the graph! 
+            return Collections.emptyList(); 
         }
         return neighbors;
     }
@@ -65,12 +72,8 @@ public class StudentGraph {
      * @return A Collection of all UniversityStudent nodes.
      */
     public Collection<UniversityStudent> getAllNodes() {
-        // TODO: Return all keys (students) from the adjacency structure.
-        Collection<UniversityStudent> list = new ArrayList<>(); 
-        for(int i = 0; i< adjacencyList.size(); i++){
-            //list.add()keys
-        }
-        return Collections.emptyList();
+        //Return all keys (students) from the adjacency structure.
+        return adjacencyList.keySet();
     }
 
     /**
