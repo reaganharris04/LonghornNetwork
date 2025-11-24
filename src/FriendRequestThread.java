@@ -29,5 +29,21 @@ public class FriendRequestThread implements Runnable {
     public void run() {
         // Method signature only
         // TODO: Implement the thread-safe logic to add each student to the other's friend list.
+
+        //log the attempt! 
+        System.out.println(Thread.currentThread().getName() + ":" + sender.getName() + " initiated a freidn reuqest to " + receiver.getName()); 
+        //lock for dead locks! 
+        //two locks for reciever/ sender! 
+        UniversityStudent lock1 = (sender.hashCode() < receiver.hashCode()) ? sender : receiver; 
+        UniversityStudent lock2 = (sender.hashCode() < receiver.hashCode()) ? receiver : sender; 
+
+        //locks must be in the correct order!!!
+        synchronized (lock1){
+            synchronized (lock2){
+                //check if friends alredy
+                //add mutual friends!!
+                //log success
+            }
+        }
     }
 }

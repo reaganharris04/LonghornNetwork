@@ -43,10 +43,18 @@ public class StudentGraph {
      * @param v The second student node.
      * @param weight The connection strength between u and v.
      */
-    public void addEdge(UniversityStudent u, UniversityStudent v, int weight) {
+    public void addEdge(UniversityStudent first, UniversityStudent second, int weight) {
         //adds edges to both sides! 
-        adjacencyList.computeIfAbsent(u, k -> new ArrayList<>()).add(new Edge(v, weight));
-        adjacencyList.computeIfAbsent(v, k -> new ArrayList<>()).add(new Edge(u, weight));
+        List<Edge> firstNeighbors = adjacencyList.get(first); 
+        if(firstNeighbors != null){
+            firstNeighbors.add(new Edge(second, weight));
+        }
+
+        List<Edge> secondNeighbors = adjacencyList.get(second); 
+        if(secondNeighbors != null){
+            secondNeighbors.add(new Edge(first, weight));
+        }
+
     }
 
     /**
