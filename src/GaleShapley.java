@@ -26,6 +26,17 @@ public class GaleShapley {
         //third i need to do the algorithm loop
         //this runs as long as students free to propose
         //fourth i need to finalize the matches
+
+        for(UniversityStudent student : students){
+            //iterate through each student! 
+            if(student.roommatePreferences.isEmpty()){
+                //skip, doesnt care about who they are with!
+                break; 
+            }
+            //go through the prefererred roomates. if any match then they are prioritized in thr queue! 
+            //A proposal is accepted if the receiver is unpaired or prefers the proposer over their current roommate.
+
+        }
         
     }
 }

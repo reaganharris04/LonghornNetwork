@@ -35,7 +35,15 @@ public abstract class Student {
      */
     Student(String name, int age, String gender, int year, String major, double gpa, List<String> roommatePreferences, List<String> previousInternships){
         this.name = name;
-        //continue more
+        this.age = age; 
+        this.gender = gender; 
+        this.year = year; 
+        this.major = major;
+        this.gpa = gpa;
+        if(roommatePreferences != null){this.roommatePreferences = roommatePreferences; }
+            else{Collections.emptyList();}
+        if(previousInternships != null){this.previousInternships = previousInternships; }
+            else{Collections.emptyList();}
     }
 
     //not required but added
@@ -44,7 +52,7 @@ public abstract class Student {
      * Returns the student's display name.
      * @return student's name
      */
-    public abstract String getName();
+    public abstract String getName(); 
 
 /**
      * Calculates the connection strength between this student and another student.

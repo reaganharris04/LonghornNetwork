@@ -63,14 +63,24 @@ public class UniversityStudent extends Student {
     public int calculateConnectionStrength(Student other) { 
         // TODO: Implement the connection strength calculation logic.
         int weight = 0;
-        if(this.roommate.equals(other)){
+        if(this.roommate != null && this.roommate.equals(other)){
             weight += 4; 
         }
-        boolean oldintern = false; 
-        //itterate through the interhships to see if they are the same. 
-        if(oldintern){
-            weight += 3; 
+        int count = 0; 
+        //itterate through the interhships array to see if they are the same. 
+
+        for(String intern1 : this.previousInternships){
+            //now going through each internship for the main student
+            for(String intern2 : other.previousInternships){
+                if(intern2.equals(intern1)){
+                    count++; 
+                    break; 
+                }
+            }
         }
+
+        weight += (count*3); 
+        
         if(this.major.equals(other.major)){
             weight += 2; 
         }

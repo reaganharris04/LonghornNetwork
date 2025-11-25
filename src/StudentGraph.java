@@ -34,6 +34,43 @@ public class StudentGraph {
         }
     }
 
+/**
+     * Prints the entire adjacency list to the console in the format:
+     * NodeName -> [(NeighborName, Weight), ...]
+     */
+    public void displayGraph() {
+        System.out.println("\n--- Student Graph Adjacency List ---");
+        
+        // Iterate over all student nodes in the graph
+        for (UniversityStudent student : adjacencyList.keySet()) {
+            
+            // Start the line for the current student
+            System.out.print(student.getName() + " -> [");
+            
+            List<Edge> neighbors = adjacencyList.get(student);
+            
+            // Check if the student has any connections
+            if (neighbors != null && !neighbors.isEmpty()) {
+                
+                // Iterate over the list of edges for the current student
+                for (int i = 0; i < neighbors.size(); i++) {
+                    Edge edge = neighbors.get(i);
+                    
+                    // Print neighbor's name and connection strength in the (Name, Weight) format
+                    System.out.print("(" + edge.neighbor.getName() + ", " + edge.weight + ")");
+
+                    // Add a comma and space unless it's the last neighbor
+                    if (i < neighbors.size() - 1) {
+                        System.out.print(", ");
+                    }
+                }
+            }
+            // End the line with a closing bracket
+            System.out.println("]");
+        }
+        System.out.println("------------------------------------");
+    }
+
     /**
      * Adds a weighted, undirected edge between two students.
      * This method ensures the edge is added in both directions (u to v and v to u)
