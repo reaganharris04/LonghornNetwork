@@ -22,81 +22,78 @@ public class GaleShapley {
      * @param students The list of UniversityStudent objects to be matched.
      */
     public static void assignRoommates(List<UniversityStudent> students) {
-        Map<String, UniversityStudent> studentMap; //names to university student 
-        Map<String, UniversityStudent> matchedMap; //who they are currently matched with! 
-        Map<UniversityStudent, Integer> pointer; //this keeps track of the index of the preferences for their proposal! 
-        Queue<UniversityStudent> unpairedQueue; //these people have no pairs!
-        Map<UniversityStudent, ArrayList<String>> compareMap; //map for comparing proposals
+        Map<String, UniversityStudent> studentMap = new HashMap<>(); //names to university student 
+        Map<UniversityStudent, Integer> pointer = new HashMap<>(); //this keeps track of the index of the preferences for their proposal! 
+        Queue<UniversityStudent> unpairedQueue = new LinkedList<>(); //these people have no pairs!
 
             //first initialize the core data studctures
             for(UniversityStudent student : students){
                 //goes through each student to initialize structure 
                 student.setRoommate(null); 
                 studentMap.put(student.name, student); 
-                if(!student.roommatePreferences.isEmpty()){
+                if(!student.roommatePreferences.isEmpty() && student.roommatePreferences != null){
                     //these have a preference!!!
                     unpairedQueue.add(student); 
                     pointer.put(student, 0); //we want to start proposing at the 0th index. 
-                    //make the map that goes in compareMap
-                    ArrayList<String> rankings = new ArrayList<>(); 
-                    for(int i = 0; i< student.roommatePreferences.size(); i++){
-                        rankings.add(student.roommatePreferences.get(i)); //gets the name and the index of the list! 
-                    }
-                    compareMap.put(student, rankings); 
                 }
             }
 
             while (!unpairedQueue.isEmpty()) {
                 //loop until all of the people have proposed! 
-                UniversityStudent proposer = unpairedQueue.poll(); //gets the top person in the queue! 
-                if(compareMap.get(proposer) != null){
-                    //the map is not empty! 
+                UniversityStudent proposer = unpairedQueue.poll(); //gets the top person in the queue!
+                if(proposer.roommatePreferences.isEmpty() || proposer.roommatePreferences.size() <= pointer.get(proposer)){
+                    //the map is empty! !!! 
+                    //or check if the pointer is past the list? 
                     continue;
                 }
                 int point = pointer.get(proposer); 
-                String receiverName = compareMap.get(proposer).get(point); 
+                String receiverName = proposer.roommatePreferences.get(point); 
                 UniversityStudent receiver = studentMap.get(receiverName); 
-                pointer.set(student, pointer.get(student) + 1); //incrimate to the next pointer! 
+                pointer.put(proposer, pointer.get(proposer) + 1); //incrimate to the next pointer! 
+                if(receiver == null){
+                    //typo in the name!
+                    unpairedQueue.add(proposer); 
+                    continue;  
+                }
 
                 //proposal and decision logic. 
                 if(receiver.getRoommate() == null){
                     //there is no roommate!!
-                    for(String names : compareMap.get(receiver)){
+                    //automatic YES! 
+                    receiver.setRoommate(proposer); 
+                    proposer.setRoommate(receiver);
+                    //remove proposer from the queue! 
+                    //if there is a better match then we will put this back on later! 
+                }
+                else{
+                    //they do have a roomate
                         //iterate through each name that the receiver wants ! 
-                        if(names.equals(proposer.getName())){
+                        UniversityStudent currRoommate = receiver.getRoommate();                        int rankProposer = receiver.roommatePreferences.indexOf(proposer.getName()); 
+                        int currRank = receiver.roommatePreferences.indexOf(currRoommate.getName()); 
+                        if(rankProposer > currRank || rankProposer == -1){
+                            //oh no they want the current one more!
+                            //also means that they aren't on the list!  
+                            //reject the proposal! 
+                            unpairedQueue.add(proposer); //didnt work out! 
+                        }
+                        if(currRank > rankProposer){
                             //YAY they want each other! 
                             //accept proposal. 
+                            currRoommate.setRoommate(null); //set the currentPartner's roomate to null! 
+                            unpairedQueue.add(currRoommate);
+
                             receiver.setRoommate(proposer); 
                             proposer.setRoommate(receiver); //yay now they have eachother! 
-                        } else{
-                        //nope! reject!!!
-                        unpairedQueue.add(proposer); //didnt work out! 
-                        }
-                    }
-                } else{
-                    String partner = receiver.getRoommate().getName(); 
-                    int partnerIndex = compareMap.get(receiver).getIndex(partner); //may need a map that says the index! 
-                    for(String ranked : compareMap.get(receiver)){
-                        //iterate through the index to see if proposer is on it! 
-                        if(ranked.equals(proposer.getName())){
-                            //get index! 
-                            //compare index!!!
-                            //now put set currentPartners roomate to null
-                            //put the ex-partner (currentPartner) back into the unpaired students queue
-                            //establish a new mutual match
-
-                            //if less than then reject proposer
-                            //put proposer back into unpaired students queue!!!
-                            //exit!!
-                            //do this outside of the if statement aswell! 
-                        }
-
-                    }
+                        } 
+                        //i think this means that they are already on their list? 
+                    
                 }
+                        
+            }
 
                 //receiever currently has a roommate selected! 
 
-            }
+    }
 
 
 
