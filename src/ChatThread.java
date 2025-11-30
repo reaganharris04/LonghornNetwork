@@ -31,5 +31,14 @@ public class ChatThread implements Runnable {
     public void run() {
         // Method signature only
         //Implement the thread-safe logic to append the message to both chat histories.
+
+        String threadName = Thread.currentThread().getName(); 
+
+        //put the message in sender's histroy.
+        String senderMessage = sender.getName() + ": " + message; 
+        sender.addMessage(senderMessage); 
+        receiver.addMessage(senderMessage); 
+
+        System.out.println(threadName + ": Message sent from " + sender.getName() + " to " + receiver.getName());
     }
 }

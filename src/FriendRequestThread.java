@@ -33,15 +33,22 @@ public class FriendRequestThread implements Runnable {
         //log the attempt! 
         System.out.println(Thread.currentThread().getName() + ":" + sender.getName() + " initiated a freidn reuqest to " + receiver.getName()); 
         //lock for dead locks! 
-        //two locks for reciever/ sender! 
+        //two locks for reciever/ sender! lock1 is the lower hashcode! 
         UniversityStudent lock1 = (sender.hashCode() < receiver.hashCode()) ? sender : receiver; 
         UniversityStudent lock2 = (sender.hashCode() < receiver.hashCode()) ? receiver : sender; 
 
         //locks must be in the correct order!!!
         synchronized (lock1){
             synchronized (lock2){
-                //check if friends alredy
+                //check if friends alredy. Critical Section!
+                if(sender.isFriendsWith(receiver)){//make this into a loop to check. 
+                    System.out.println(Thread.currentThread().getName() + ": " + sender.getName() + " is already friends with " + receiver.getName()); 
+                }else{
                 //add mutual friends!!
+                    sender.addFriend(receiver); 
+                    receiver.addFriend(sender); 
+                    System.out.println(Thread.currentThread().getName() + " " + sender.getName() + " and" + receiver.getName() + " are now friends."); 
+                }
                 //log success
             }
         }

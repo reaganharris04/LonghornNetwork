@@ -114,19 +114,30 @@ public class UniversityStudent extends Student {
 
     /**
      * Adds friend id to this student's friend set in a thread-safe manner.
-     * @param friendId id of friend to add
+     * @param friend friend to add
      */
-    public synchronized void addFriend(String friendId) {
+    public synchronized void addFriend(UniversityStudent friend) {
+        friends.add(friend); 
+    }
 
+        /**
+     * checks if they are friends set in a thread-safe manner.
+     * @param friend id of friend to add
+     */
+    public synchronized boolean isFriendsWith(UniversityStudent friend) {
+        if(friends.contains(friend)){
+            return true; 
+        }else{
+            return false; 
+        }
     }
 
     /**
      * Appends a message exchanged with a peer to the chat history in a thread-safe manner.
-     * @param peerId id of the peer
      * @param message text message to add
      */
-    public synchronized void addMessage(String peerId, String message) {
-
+    public synchronized void addMessage(String message) {
+        chatHistory.add(message); 
     }
 
 
