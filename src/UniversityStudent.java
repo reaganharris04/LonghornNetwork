@@ -123,6 +123,7 @@ public class UniversityStudent extends Student {
         /**
      * checks if they are friends set in a thread-safe manner.
      * @param friend id of friend to add
+     * @return true if the students are friends, false otherwise
      */
     public synchronized boolean isFriendsWith(UniversityStudent friend) {
         if(friends.contains(friend)){
@@ -149,6 +150,18 @@ public class UniversityStudent extends Student {
     public String getName(){
         return name; 
     }
+
+    /**
+ * Returns a string representation of the UniversityStudent, primarily their name.
+ *
+ * @return A string containing the student's name and key details.
+ */
+@Override
+public String toString() {
+
+    return this.name; 
+
+}
 
 
 

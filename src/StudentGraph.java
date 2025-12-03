@@ -73,12 +73,12 @@ public class StudentGraph {
 
     /**
      * Adds a weighted, undirected edge between two students.
-     * This method ensures the edge is added in both directions (u to v and v to u)
+     * This method ensures the edge is added in both directions (first to second and second to first)
      * with the same weight.
      *
-     * @param u The first student node.
-     * @param v The second student node.
-     * @param weight The connection strength between u and v.
+     * @param first The first student node.
+     * @param second The second student node.
+     * @param weight The connection strength between first and second.
      */
     public void addEdge(UniversityStudent first, UniversityStudent second, int weight) {
         //adds edges to both sides! 

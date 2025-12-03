@@ -135,6 +135,11 @@ public class ReferralPathFinder {
         
     }
 
+    /**
+ * Inner class used by Dijkstra's algorithm to store a UniversityStudent
+ * current minimum cost to reach that student from the start node.
+ * implements Comparable to prioritize the node
+ */
     private static class QueueNode implements Comparable<QueueNode> {
         public UniversityStudent student; 
         public int cost; 

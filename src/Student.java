@@ -6,13 +6,21 @@ import java.util.*;
  * This class serves as the base for more specific student types, such as UniversityStudent.
  */
 public abstract class Student {
+    /** student's name. */
     protected String name;
+    /** student's age */
     protected int age;
+    /** student's gender */
     protected String gender;
+    /** student's year */
     protected int year;
+    /** student's major */
     protected String major;
+    /** student's gpa*/
     protected double gpa;
+    /** student's roommate preferences. */
     protected List<String> roommatePreferences;
+    /** student's previous internships*/
     protected List<String> previousInternships;
 
 

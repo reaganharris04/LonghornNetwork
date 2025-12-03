@@ -12,6 +12,10 @@ public class GaleShapley {
     //which preerred student is the next one a student will propose to? a map pointer
     //queue for unpaired students
     //ranking map for current partner vs new proposer
+    /**
+     * Default constructor for GaleShipley
+     */
+    private GaleShapley() { }
 
 
 

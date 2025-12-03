@@ -9,6 +9,9 @@ import java.util.*;
  */
 public class DataParser {
 
+    /**
+     * Default constructor for DataParser.
+     */
     public DataParser(){
         //constructor. idk what to put in here
     }
@@ -74,6 +77,13 @@ public class DataParser {
         }
     }
 
+    
+/**
+     * Creates a UniversityStudent object from a map of raw student data attributes.
+     * @param currentStudentData A Map containing key-value pairs of student attributes.
+     * @return A newly constructed UniversityStudent object.
+     * @throws IllegalArgumentException if any required field is missing or invalid.
+     */
     public static UniversityStudent createStudent(Map<String, String> currentStudentData){
         List<String> roommatePreferences = new ArrayList<>();
         List<String> previousInternships = new ArrayList<>();
